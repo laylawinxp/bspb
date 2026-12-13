@@ -93,6 +93,8 @@ pipeline {
             allure includeProperties: false, jdk: '', results: [[path: 'build/allure-results']]
             archiveArtifacts artifacts: 'build/reports/tests/test/**', fingerprint: true, allowEmptyArchive: true
 
+            recordCoverage(tools: [[parser: 'JACOCO', pattern: '**/build/reports/jacoco/**/*.xml']])
+
             emailext(
                 to: 'laylawinxp@mail.ru',
                 from: 'laylawinxp@mail.ru',

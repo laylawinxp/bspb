@@ -2,6 +2,7 @@ plugins {
     id("java")
     id("io.qameta.allure") version "2.12.0"
     kotlin("jvm")
+    jacoco
 }
 
 group = "org.example"
@@ -41,9 +42,14 @@ dependencies {
     implementation(kotlin("stdlib-jdk8"))
 }
 
+jacoco {
+    toolVersion = "0.8.12"
+}
+
 tasks.test {
     useJUnitPlatform()
     maxParallelForks = 1
+    finalizedBy(tasks.jacocoTestReport)
 }
 
 kotlin {
@@ -59,6 +65,7 @@ tasks.register<Test>("apiTest") {
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
+    finalizedBy(tasks.jacocoTestReport)
 }
 
 tasks.register<Test>("uiTest") {
@@ -69,4 +76,13 @@ tasks.register<Test>("uiTest") {
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test, "apiTest", "uiTest")
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(false)
+    }
 }
