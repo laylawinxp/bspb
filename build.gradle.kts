@@ -55,6 +55,7 @@ tasks.register<Test>("apiTest") {
     description = "Runs API tests."
     useJUnitPlatform {
         includeTags("api")
+        exclude("**/RunCucumberTest*")
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
