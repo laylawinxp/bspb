@@ -57,6 +57,17 @@ kotlin {
     jvmToolchain(21)
 }
 
+tasks.jacocoTestReport {
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(false)
+    }
+    executionData.setFrom(
+        fileTree(layout.buildDirectory.dir("jacoco")).include("**/*.exec")
+    )
+}
+
 tasks.register<Test>("apiTest") {
     group = "verification"
     description = "Runs API tests."
@@ -74,22 +85,13 @@ tasks.register<Test>("uiTest") {
     description = "Runs UI tests."
     useJUnitPlatform {
         includeTags("ui")
-        exclude("**/RunCucumberTest*")
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
     finalizedBy(tasks.jacocoTestReport)
 }
 
-tasks.jacocoTestReport {
-    dependsOn(tasks.test)
-    reports {
-        xml.required.set(true)
-        html.required.set(true)
-        csv.required.set(false)
-    }
-
-    executionData.setFrom(
-        fileTree(layout.buildDirectory.dir("jacoco")).include("**/*.exec")
-    )
+tasks.test {
+    useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
 }
