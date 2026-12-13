@@ -26,16 +26,22 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                checkout([$class: 'GitSCM',
-                          branches: [[name: "*/${params.BRANCH_NAME}"]],
-                          userRemoteConfigs: [[url: 'https://github.com/laylawinxp/bspb.git']]
-                ])
                 script {
+                    def targetBranch = params.BRANCH_NAME
+                    if (targetBranch.startsWith('origin/')) {
+                        targetBranch = targetBranch.substring(7)
+                    }
+
+                    checkout([$class: 'GitSCM',
+                              branches: [[name: "*/${targetBranch}"]],
+                              userRemoteConfigs: [[url: 'https://github.com/laylawinxp/bspb.git']]
+                    ])
+
                     env.GIT_COMMIT_SHORT = sh(
                         script: "git rev-parse --short HEAD",
                         returnStdout: true
                     ).trim()
-                    echo "Тестируем ветку: ${params.BRANCH_NAME}, коммит: ${env.GIT_COMMIT_SHORT}"
+                    echo "Тестируем ветку: ${targetBranch}, коммит: ${env.GIT_COMMIT_SHORT}"
                 }
             }
         }
