@@ -66,8 +66,8 @@ pipeline {
             archiveArtifacts artifacts: 'build/reports/tests/test/**', fingerprint: true, allowEmptyArchive: true
 
             emailext(
-                to: 'laylanxp@mail.ru',
-                from: 'lanxp@mail.ru',
+                to: 'laylawinxp@mail.ru',
+                from: 'laylawinxp@mail.ru',
                 subject: "Jenkins Build: ${currentBuild.fullDisplayName} - ${currentBuild.currentResult}",
                 body: """
                     Статус: ${currentBuild.currentResult}
