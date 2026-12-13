@@ -66,6 +66,7 @@ tasks.register<Test>("apiTest") {
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
+    finalizedBy(tasks.jacocoTestReport)
 }
 
 tasks.register<Test>("uiTest") {
@@ -76,6 +77,7 @@ tasks.register<Test>("uiTest") {
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
+    finalizedBy(tasks.jacocoTestReport)
 }
 
 tasks.jacocoTestReport {
@@ -85,9 +87,8 @@ tasks.jacocoTestReport {
         html.required.set(true)
         csv.required.set(false)
     }
+
     executionData.setFrom(
-        tasks.test.get().extensions.getByType(JacocoTaskExtension::class.java).destinationFile,
-        tasks.named<Test>("apiTest").get().extensions.getByType(JacocoTaskExtension::class.java).destinationFile,
-        tasks.named<Test>("uiTest").get().extensions.getByType(JacocoTaskExtension::class.java).destinationFile
+        fileTree(layout.buildDirectory.dir("jacoco")).include("**/*.exec")
     )
 }
