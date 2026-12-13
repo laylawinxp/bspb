@@ -1,6 +1,7 @@
 plugins {
     id("java")
     id("io.qameta.allure") version "2.12.0"
+    kotlin("jvm")
 }
 
 group = "org.example"
@@ -35,9 +36,13 @@ dependencies {
     testImplementation("org.springframework:spring-web:7.0.9")
 
     testImplementation("org.slf4j:slf4j-simple:2.0.9")
+    implementation(kotlin("stdlib-jdk8"))
 }
 
 tasks.test {
     useJUnitPlatform()
     maxParallelForks = 1
+}
+kotlin {
+    jvmToolchain(21)
 }

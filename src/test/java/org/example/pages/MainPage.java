@@ -18,9 +18,11 @@ public class MainPage extends BasePage {
     @FindBy(xpath = "//h2[text()='Выберите свой продукт']/parent::div//a[starts-with(@href, '/retail/')]")
     private List<WebElement> products;
 
-
     @FindBy(xpath = "//a[@href='/retail/cert'][.//span[text()='Подробнее']]")
     private WebElement certificateDetailsButton;
+
+    @FindBy(xpath = "//a[@href='/finance']")
+    private WebElement financeLink;
 
     public MainPage(WebDriver driver) {
         super(driver);
@@ -59,5 +61,9 @@ public class MainPage extends BasePage {
 
     public DepositCard getDepositCard() {
         return new DepositCard(driver);
+    }
+
+    public void clickFinanceLink() {
+        wait.until(ExpectedConditions.elementToBeClickable(financeLink)).click();
     }
 }
