@@ -49,6 +49,7 @@ jacoco {
 tasks.test {
     useJUnitPlatform()
     maxParallelForks = 1
+    dependsOn("apiTest", "uiTest")
     finalizedBy(tasks.jacocoTestReport)
 }
 
@@ -65,7 +66,6 @@ tasks.register<Test>("apiTest") {
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
-    finalizedBy(tasks.jacocoTestReport)
 }
 
 tasks.register<Test>("uiTest") {
@@ -79,10 +79,15 @@ tasks.register<Test>("uiTest") {
 }
 
 tasks.jacocoTestReport {
-    dependsOn(tasks.test, "apiTest", "uiTest")
+    dependsOn(tasks.test)
     reports {
         xml.required.set(true)
         html.required.set(true)
         csv.required.set(false)
     }
+    executionData.setFrom(
+        tasks.test.get().extensions.getByType(JacocoTaskExtension::class.java).destinationFile,
+        tasks.named<Test>("apiTest").get().extensions.getByType(JacocoTaskExtension::class.java).destinationFile,
+        tasks.named<Test>("uiTest").get().extensions.getByType(JacocoTaskExtension::class.java).destinationFile
+    )
 }
