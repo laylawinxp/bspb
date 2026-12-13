@@ -1,9 +1,10 @@
 package org.example.tests.api;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
+import io.qameta.allure.Step;
+import io.restassured.response.Response;
 import org.example.api.models.search.ContentSection;
 import org.example.api.models.search.SearchResponse;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
@@ -11,8 +12,7 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import io.qameta.allure.Step;
-import io.restassured.response.Response;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Tag("api")
 public class SearchApiTest extends BaseApiTest {

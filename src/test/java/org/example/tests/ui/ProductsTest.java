@@ -1,6 +1,7 @@
 package org.example.tests.ui;
 
 import org.example.pages.MainPage;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebElement;
 

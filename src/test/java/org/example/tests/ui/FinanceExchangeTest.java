@@ -1,11 +1,12 @@
 package org.example.tests.ui;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 import org.example.config.Config;
 import org.example.pages.FinancePage;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Tag("ui")
 public class FinanceExchangeTest extends BaseTest {

@@ -5,6 +5,7 @@ import io.restassured.response.Response;
 import org.example.api.models.officeRates.Office;
 import org.example.api.models.officeRates.OfficeRatesResponse;
 import org.example.api.models.officeRates.Rate;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 

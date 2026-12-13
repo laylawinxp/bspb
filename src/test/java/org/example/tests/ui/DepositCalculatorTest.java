@@ -3,6 +3,7 @@ package org.example.tests.ui;
 import org.assertj.core.api.SoftAssertions;
 import org.example.components.DepositCard;
 import org.example.pages.MainPage;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 @Tag("ui")
