@@ -18,7 +18,7 @@ pipeline {
     }
 
     parameters {
-        gitParameter(name: 'BRANCH_NAME', type: 'PT_BRANCH', defaultValue: 'main', description: 'Ветка для тестов')
+        gitParameter(name: 'BRANCH_NAME', type: 'PT_BRANCH', defaultValue: 'main', selectedValue: 'origin/main', description: 'Ветка для тестов')
         choice(name: 'TEST_SCOPE', choices: ['ALL', 'API_ONLY', 'UI_ONLY'], description: 'Какие тесты запускать')
         string(name: 'RETRY_COUNT', defaultValue: '2', description: 'Сколько раз повторять тесты при падении')
     }
