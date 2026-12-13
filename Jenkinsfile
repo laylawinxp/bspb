@@ -61,11 +61,11 @@ pipeline {
                 retry(params.RETRY_COUNT) {
                     script {
                         if (params.TEST_SCOPE == 'API_ONLY') {
-                            sh "./gradlew clean apiTest --no-daemon"
+                            sh "./gradlew clean apiTest -no-daemon --console=plain"
                         } else if (params.TEST_SCOPE == 'UI_ONLY') {
-                            sh "./gradlew clean uiTest --no-daemon"
+                            sh "./gradlew clean uiTest -no-daemon --console=plain"
                         } else {
-                            sh "./gradlew clean test apiTest uiTest --no-daemon"
+                            sh "./gradlew clean test apiTest uiTest -no-daemon --console=plain"
                         }
                     }
                 }
@@ -82,7 +82,7 @@ pipeline {
                 expression { currentBuild.result == null || currentBuild.result == 'SUCCESS' }
             }
             steps {
-                sh './gradlew assemble --no-daemon'
+                sh './gradlew assemble --no-daemon --console=plain'
                 archiveArtifacts artifacts: 'build/libs/*.jar', fingerprint: true, allowEmptyArchive: true
             }
         }
