@@ -14,7 +14,6 @@ import org.junit.jupiter.api.BeforeAll;
 import static io.restassured.RestAssured.given;
 
 public abstract class BaseApiTest {
-    protected static final String BSPB_URL = "https://www.bspb.ru";
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     @BeforeAll

@@ -11,6 +11,7 @@ pipeline {
     environment {
         USE_SELENOID = 'true'
         SELENOID_URL = 'http://192.168.0.102:4444/wd/hub'
+        BSPB_URL = 'https://www.bspb.ru'
     }
 
     tools {
