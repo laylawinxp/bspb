@@ -43,6 +43,27 @@ tasks.test {
     useJUnitPlatform()
     maxParallelForks = 1
 }
+
 kotlin {
     jvmToolchain(21)
+}
+
+tasks.register<Test>("apiTest") {
+    group = "verification"
+    description = "Runs API tests."
+    useJUnitPlatform {
+        includeTags("api")
+    }
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+}
+
+tasks.register<Test>("uiTest") {
+    group = "verification"
+    description = "Runs UI tests."
+    useJUnitPlatform {
+        includeTags("ui")
+    }
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
 }

@@ -12,6 +12,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("api")
 public class OfficeRatesApiTest extends BaseApiTest {
     private static final String ENDPOINT = "/api/currency-service/office-rates";
 

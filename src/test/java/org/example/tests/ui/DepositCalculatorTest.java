@@ -5,6 +5,7 @@ import org.example.components.DepositCard;
 import org.example.pages.MainPage;
 import org.junit.jupiter.api.Test;
 
+@Tag("ui")
 public class DepositCalculatorTest extends BaseTest {
     @Test
     public void testDepositCalculatorDisplaysValidData() {

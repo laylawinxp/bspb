@@ -7,6 +7,7 @@ import org.example.pages.FinancePage;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+@Tag("ui")
 public class FinanceExchangeTest extends BaseTest {
 
     private FinancePage openFinancePage() {

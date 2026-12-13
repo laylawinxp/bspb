@@ -14,6 +14,7 @@ import java.util.regex.Pattern;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
+@Tag("api")
 public class SearchApiTest extends BaseApiTest {
     private static final String SEARCH_PATH = "/search.json?slug=search";
 

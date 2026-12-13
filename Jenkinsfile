@@ -18,19 +18,24 @@ pipeline {
     }
 
     parameters {
-        choice(name: 'TEST_ENV', choices: ['stage', 'qa'], description: 'Стенд для тестов')
+        gitParameter(name: 'BRANCH_NAME', type: 'PT_BRANCH', defaultValue: 'main', description: 'Ветка для тестов')
+        choice(name: 'TEST_SCOPE', choices: ['ALL', 'API_ONLY', 'UI_ONLY'], description: 'Какие тесты запускать')
+        string(name: 'RETRY_COUNT', defaultValue: '2', description: 'Сколько раз повторять тесты при падении')
     }
 
     stages {
         stage('Checkout') {
             steps {
-                checkout scm
+                checkout([$class: 'GitSCM',
+                          branches: [[name: "*/${params.BRANCH_NAME}"]],
+                          userRemoteConfigs: [[url: 'https://github.com/laylawinxp/bspb.git']]
+                ])
                 script {
                     env.GIT_COMMIT_SHORT = sh(
                         script: "git rev-parse --short HEAD",
                         returnStdout: true
                     ).trim()
-                    echo "Тестируем коммит: ${env.GIT_COMMIT_SHORT}"
+                    echo "Тестируем ветку: ${params.BRANCH_NAME}, коммит: ${env.GIT_COMMIT_SHORT}"
                 }
             }
         }
@@ -38,13 +43,21 @@ pipeline {
         stage('Run Tests') {
             steps {
                 sh 'chmod +x gradlew'
-                retry(2) {
-                    sh "./gradlew clean test --no-daemon --console=rich -PtestEnv=${params.TEST_ENV}"
+                retry(params.RETRY_COUNT) {
+                    script {
+                        if (params.TEST_SCOPE == 'API_ONLY') {
+                            sh "./gradlew clean apiTest --no-daemon"
+                        } else if (params.TEST_SCOPE == 'UI_ONLY') {
+                            sh "./gradlew clean uiTest --no-daemon"
+                        } else {
+                            sh "./gradlew clean test apiTest uiTest --no-daemon"
+                        }
+                    }
                 }
             }
             post {
                 always {
-                    junit 'build/test-results/test/*.xml'
+                    junit 'build/test-results/**/*.xml'
                 }
             }
         }
@@ -54,7 +67,7 @@ pipeline {
                 expression { currentBuild.result == null || currentBuild.result == 'SUCCESS' }
             }
             steps {
-                sh './gradlew assemble --no-daemon --console=rich'
+                sh './gradlew assemble --no-daemon'
                 archiveArtifacts artifacts: 'build/libs/*.jar', fingerprint: true, allowEmptyArchive: true
             }
         }
@@ -73,8 +86,9 @@ pipeline {
                     Статус: ${currentBuild.currentResult}
                     Проект: ${env.JOB_NAME}
                     Сборка: ${env.BUILD_NUMBER}
+                    Ветка: ${params.BRANCH_NAME}
                     Коммит: ${env.GIT_COMMIT_SHORT}
-                    Стенд: ${params.TEST_ENV}
+                    Тип тестов: ${params.TEST_SCOPE}
                     Ссылка: ${env.BUILD_URL}
                 """,
                 attachLog: true

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("ui")
 public class PageLoadTest extends BaseTest {
     @Test
     public void testBspbPageLoad() {

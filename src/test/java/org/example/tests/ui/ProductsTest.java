@@ -8,6 +8,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("ui")
 public class ProductsTest extends BaseTest {
     @Test
     public void testProductsAreVisible() {

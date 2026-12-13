@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("ui")
 public class SignInTest extends BaseTest {
     @Test
     public void testSignInFormIsVisible() {

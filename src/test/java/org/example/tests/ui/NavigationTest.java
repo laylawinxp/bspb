@@ -8,6 +8,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import io.qameta.allure.Description;
 
+@Tag("ui")
 public class NavigationTest extends BaseTest {
     @Test
     public void testNavigationToCert() {
