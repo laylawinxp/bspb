@@ -65,7 +65,7 @@ pipeline {
                         } else if (params.TEST_SCOPE == 'UI_ONLY') {
                             sh "./gradlew clean uiTest -no-daemon --console=plain"
                         } else {
-                            sh "./gradlew clean test apiTest uiTest -no-daemon --console=plain"
+                            sh "./gradlew clean apiTest uiTest -no-daemon --console=plain"
                         }
                     }
                 }

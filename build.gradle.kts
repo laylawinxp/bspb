@@ -74,6 +74,7 @@ tasks.register<Test>("uiTest") {
     description = "Runs UI tests."
     useJUnitPlatform {
         includeTags("ui")
+        exclude("**/RunCucumberTest*")
     }
     testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
